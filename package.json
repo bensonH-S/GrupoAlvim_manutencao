@@ -1,0 +1,28 @@
+{
+  "name": "grupo-alvim-portal-manutencao",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grupo Alvim Portal de Manutenção",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "predev": "kill-port 5000 3000",
+    "dev": "concurrently -k -n api,portal -c cyan,magenta \"npm run dev -w @alvim/api\" \"npm run dev -w @alvim/web\"",
+    "build": "npm run build -w @alvim/shared && npm run build -w @alvim/api && npm run build -w @alvim/web",
+    "start": "concurrently -k -n api,portal -c cyan,magenta \"npm run start -w @alvim/api\" \"npm run start -w @alvim/web\"",
+    "db:generate": "npm run prisma:generate -w @alvim/api",
+    "db:migrate": "npm run prisma:migrate -w @alvim/api",
+    "db:seed": "npm run prisma:seed -w @alvim/api",
+    "db:setup": "npm run db:create -w @alvim/api && npm run db:migrate && npm run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "kill-port": "^2.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
